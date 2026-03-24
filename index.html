@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NURiQ — Pilot Partner Overview</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { background: #0A0A0A !important; color: #FFFFFF !important; }
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --yellow: #F5C518;
+    --black: #0A0A0A;
+    --white: #FFFFFF;
+    --gray: #1A1A1A;
+    --gray-light: #2A2A2A;
+    --gray-mid: #888888;
+    --text-light: #CCCCCC;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    width: 1100px;
+    margin: 0 auto;
+    padding: 48px 48px 40px;
+  }
+
+  /* HEADER */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--yellow);
+    padding-bottom: 24px;
+    margin-bottom: 28px;
+  }
+
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .logo-hex { width: 52px; height: 52px; }
+
+  .brand-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: -1px;
+  }
+
+  .brand-name span { color: var(--yellow); }
+
+  .powered-by {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    color: var(--gray-mid);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: right;
+    line-height: 1.6;
+  }
+
+  .powered-by strong { color: var(--yellow); font-weight: 500; }
+
+  /* HERO */
+  .hero { margin-bottom: 20px; }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 25px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 10px;
+    max-width: 780px;
+  }
+
+  .hero h1 span { color: var(--yellow); }
+
+  .hero p {
+    font-size: 13px;
+    color: var(--text-light);
+    line-height: 1.7;
+    max-width: 840px;
+  }
+
+  /* ADVISOR BAR */
+  .advisor-bar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--gray);
+    border-left: 3px solid var(--yellow);
+    padding: 12px 20px;
+    margin-bottom: 24px;
+  }
+
+  .advisor-label {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--yellow);
+    white-space: nowrap;
+    font-weight: 500;
+  }
+
+  .advisor-divider {
+    width: 1px;
+    height: 28px;
+    background: var(--gray-light);
+    flex-shrink: 0;
+  }
+
+  .advisor-info .advisor-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .advisor-info .advisor-role {
+    font-size: 11.5px;
+    color: var(--gray-mid);
+    margin-top: 2px;
+  }
+
+  /* SECTION HEADERS */
+  .section-header {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-header::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--gray-light);
+  }
+
+  /* GRIDS */
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .card {
+    background: var(--gray);
+    border: 1px solid var(--gray-light);
+    padding: 18px;
+  }
+
+  .card-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--yellow);
+    margin-bottom: 10px;
+  }
+
+  .card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+
+  .card p, .card li {
+    font-size: 12px;
+    color: var(--text-light);
+    line-height: 1.65;
+  }
+
+  .card ul { padding-left: 14px; }
+  .card li { margin-bottom: 4px; }
+
+  /* FEATURE TABLE */
+  .feature-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 22px;
+    font-size: 12px;
+  }
+
+  .feature-table thead tr {
+    background: var(--gray-light);
+  }
+
+  .feature-table thead th {
+    padding: 10px 14px;
+    text-align: left;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--yellow);
+    border-bottom: 2px solid var(--yellow);
+  }
+
+  .feature-table thead th:first-child {
+    width: 34%;
+  }
+
+  .feature-table tbody tr {
+    border-bottom: 1px solid var(--gray-light);
+  }
+
+  .feature-table tbody tr:nth-child(even) {
+    background: rgba(255,255,255,0.02);
+  }
+
+  .feature-table tbody td {
+    padding: 9px 14px;
+    color: var(--text-light);
+    vertical-align: middle;
+  }
+
+  .feature-table tbody td:first-child {
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  .check { color: var(--yellow); font-size: 14px; }
+  .dash { color: var(--gray-mid); }
+  .partial { color: #aaa; font-size: 11px; }
+
+  /* COMPETITIVE TABLE */
+  .comp-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 22px;
+    font-size: 12px;
+  }
+
+  .comp-table thead tr {
+    background: var(--gray-light);
+  }
+
+  .comp-table thead th {
+    padding: 10px 14px;
+    text-align: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--gray-mid);
+    border-bottom: 2px solid var(--gray-light);
+  }
+
+  .comp-table thead th.nuriq-col {
+    color: var(--yellow);
+    border-bottom: 2px solid var(--yellow);
+    background: rgba(245,197,24,0.06);
+  }
+
+  .comp-table thead th:first-child {
+    text-align: left;
+    width: 28%;
+  }
+
+  .comp-table tbody tr {
+    border-bottom: 1px solid var(--gray-light);
+  }
+
+  .comp-table tbody tr:nth-child(even) {
+    background: rgba(255,255,255,0.02);
+  }
+
+  .comp-table tbody td {
+    padding: 9px 14px;
+    color: var(--text-light);
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .comp-table tbody td:first-child {
+    color: var(--white);
+    font-weight: 500;
+    text-align: left;
+  }
+
+  .comp-table tbody td.nuriq-col {
+    background: rgba(245,197,24,0.04);
+  }
+
+  /* PRICING */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .price-card {
+    background: var(--gray);
+    border: 1px solid var(--gray-light);
+    padding: 20px 18px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .price-card.featured {
+    border: 1px solid var(--yellow);
+    background: linear-gradient(160deg, #1a1a0a 0%, #1A1A1A 100%);
+  }
+
+  .price-tier {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  .price-card.featured .price-tier {
+    color: var(--yellow);
+  }
+
+  .price-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+
+  .price-amount {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--yellow);
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+
+  .price-amount .per {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--gray-mid);
+  }
+
+  .price-note {
+    font-size: 10.5px;
+    color: var(--gray-mid);
+    margin-bottom: 14px;
+    line-height: 1.4;
+    min-height: 28px;
+  }
+
+  .price-note strong {
+    color: var(--yellow);
+  }
+
+  .price-divider {
+    height: 1px;
+    background: var(--gray-light);
+    margin-bottom: 14px;
+  }
+
+  .price-features {
+    list-style: none;
+    padding: 0;
+    flex: 1;
+  }
+
+  .price-features li {
+    font-size: 11.5px;
+    color: var(--text-light);
+    padding: 4px 0;
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.4;
+  }
+
+  .price-features li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--yellow);
+    font-size: 11px;
+  }
+
+  .price-features li.muted {
+    color: var(--gray-mid);
+  }
+
+  .price-features li.muted::before {
+    color: var(--gray-mid);
+    content: '—';
+  }
+
+  .price-badge {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--black);
+    font-family: 'Syne', sans-serif;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    margin-bottom: 8px;
+    align-self: flex-start;
+  }
+
+  /* TRACTION */
+  .traction-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .traction-item {
+    background: var(--gray-light);
+    padding: 14px 16px;
+    border-left: 3px solid var(--yellow);
+  }
+
+  .traction-item .t-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gray-mid);
+    margin-bottom: 4px;
+  }
+
+  .traction-item .t-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.4;
+  }
+
+  /* PILOT CTA */
+  .pilot-box {
+    background: var(--yellow);
+    color: var(--black);
+    padding: 18px 24px;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .pilot-box .pilot-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 500;
+    opacity: 0.6;
+    margin-bottom: 3px;
+  }
+
+  .pilot-box .pilot-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  .pilot-box .pilot-desc {
+    font-size: 11.5px;
+    opacity: 0.75;
+    margin-top: 3px;
+  }
+
+  .pilot-price {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  /* FOOTER */
+  .footer {
+    border-top: 1px solid var(--gray-light);
+    padding-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .contact-block .contact-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .contact-block .contact-details {
+    font-size: 12px;
+    color: var(--gray-mid);
+    line-height: 1.7;
+  }
+
+  .contact-block .contact-details a {
+    color: var(--yellow);
+    text-decoration: none;
+  }
+
+  .confidential {
+    font-size: 10px;
+    color: var(--gray-mid);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-align: right;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo-area">
+    <svg class="logo-hex" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="26,2 50,14 50,38 26,50 2,38 2,14" fill="#F5C518"/>
+      <text x="26" y="33" text-anchor="middle" font-family="Syne, sans-serif" font-weight="800" font-size="18" fill="#0A0A0A">N</text>
+    </svg>
+    <div>
+      <div class="brand-name">NUR<span>i</span>Q</div>
+    </div>
+  </div>
+  <div class="powered-by">
+    Decision Intelligence Platform · F&amp;B Vertical<br>
+    Powered by <strong>ORYNE</strong> Decision Intelligence Architecture
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>The <span>Signal-to-Shelf Intelligence Layer</span><br>F&amp;B Innovation Has Been Missing</h1>
+  <p>NURiQ is the first decision intelligence platform built specifically for F&amp;B and CPG innovation teams. It replaces gut instinct and lagging retail data with real-time signal intelligence, margin-aware concept scoring, and validated SKU recommendations — before capital is committed. Not a trend report. Not a dashboard. A decision engine.</p>
+</div>
+
+<!-- ADVISOR BAR -->
+<div class="advisor-bar">
+  <div class="advisor-label">Scientific Advisory</div>
+  <div class="advisor-divider"></div>
+  <div class="advisor-info">
+    <div class="advisor-name">Dr. Jen Anderson — Behavioral Neuroscientist · Scientific Co-Architect</div>
+    <div class="advisor-role">Decision Intelligence Methodology · Behavioral Science Framework · Cognitive Load &amp; Organizational Decision Research · Enterprise Advisory</div>
+  </div>
+</div>
+
+<!-- WHAT NURIQ DOES -->
+<div class="section-header">What NURiQ Does</div>
+<div class="grid-3">
+  <div class="card">
+    <div class="card-label">Signal Intelligence</div>
+    <h3>Real-Time Market Signal Aggregation</h3>
+    <ul>
+      <li>Aggregates social, retail, and trade signals across TikTok, Reddit, Instagram, and emerging platforms</li>
+      <li>Tracks ingredient and trend velocity in real time — not monthly reports</li>
+      <li>Surfaces breakout signals before they hit mainstream retail data</li>
+      <li>Demographic alignment scoring by audience segment</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="card-label">Decision Scoring</div>
+    <h3>Multi-Dimensional Opportunity Ranking</h3>
+    <ul>
+      <li>Scores every opportunity across velocity, competitive density, white space, and margin viability simultaneously</li>
+      <li>Ranks concept clusters by actionable opportunity — not vanity metrics</li>
+      <li>COGS simulation before any production commitment</li>
+      <li>Breakout Index flags high-momentum signals before the window closes</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="card-label">Decision Output</div>
+    <h3>Actionable Intelligence — Not More Data</h3>
+    <ul>
+      <li>Ranked SKU concept recommendations your team can act on immediately</li>
+      <li>White space identification by category, format, and price tier</li>
+      <li>Natural language query interface — ask the platform what to build next</li>
+      <li>Exportable reports for internal alignment and investor conversations</li>
+    </ul>
+  </div>
+</div>
+
+<!-- HOW NURIQ IS DIFFERENT -->
+<div class="section-header">How NURiQ Is Different</div>
+<table class="comp-table">
+  <thead>
+    <tr>
+      <th style="text-align:left;">Capability</th>
+      <th class="nuriq-col">NURiQ</th>
+      <th>Nielsen / SPINS</th>
+      <th>Trendalytics</th>
+      <th>Tastewise</th>
+      <th>ChatGPT / Generic AI</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Real-time social signal aggregation</td>
+      <td class="nuriq-col"><span class="check">✦</span></td>
+      <td><span class="dash">—</span></td>
+      <td><span class="partial">Partial</span></td>
+      <td><span class="partial">Partial</span></td>
+      <td><span class="dash">—</span></td>
+    </tr>
+    <tr>
+      <td>COGS simulation built in</td>
+      <td class="nuriq-col"><span class="check">✦</span></td>
+      <td><span class="dash">—</span></td>
+      <td><span class="dash">—</span></td>
+      <td><span class="dash">—</span></td>
+      <td><span class="dash">—</span></td>
+    </tr>
+    <tr>
+      <td>Margin-aware concept scoring</td>
+      <td class="nuriq-col"><span class="check">✦</span></td>
+      <td><span class="dash">—</span></td>
+      <td><span class="dash">—</span></td>
+      <td><span class="dash">—</span></td>
+      <td><span class="dash">—</span></td>
+    </tr>
+    <tr>
+      <td>Ranked SKU concept recommendations</td>
+      <td class="nuriq-col"><span class="check">✦</span></td>
+      <td><span class="dash">—</span></td>
+      <td><span class="partial">Partial</span></td>
+      <td><span class="partial">Partial</span></td>
+      <td><span class="partial">Unvalidated</span></td>
+    </tr>
+    <tr>
+      <td>White space identification</td>
+      <td class="nuriq-col"><span class="check">✦</span></td>
+      <td><span class="partial">Partial</span></td>
+      <td><span class="partial">Partial</span></td>
+      <td><span class="partial">Partial</span></td>
+      <td><span class="dash">—</span></td>
+    </tr>
+    <tr>
+      <td>Behavioral science decision methodology</td>
+      <td class="nuriq-col"><span class="check">✦</span></td>
+      <td><span class="dash">—</span></td>
+      <td><span class="dash">—</span></td>
+      <td><span class="dash">—</span></td>
+      <td><span class="dash">—</span></td>
+    </tr>
+    <tr>
+      <td>Natural language query interface</td>
+      <td class="nuriq-col"><span class="check">✦</span></td>
+      <td><span class="dash">—</span></td>
+      <td><span class="dash">—</span></td>
+      <td><span class="dash">—</span></td>
+      <td><span class="check">✦</span></td>
+    </tr>
+    <tr>
+      <td>F&amp;B specific · not generic</td>
+      <td class="nuriq-col"><span class="check">✦</span></td>
+      <td><span class="check">✦</span></td>
+      <td><span class="partial">Partial</span></td>
+      <td><span class="check">✦</span></td>
+      <td><span class="dash">—</span></td>
+    </tr>
+    <tr>
+      <td>Typical annual cost</td>
+      <td class="nuriq-col" style="color:var(--yellow);font-weight:700;">From $2,400/yr</td>
+      <td style="color:var(--gray-mid);">$15K–$50K/yr</td>
+      <td style="color:var(--gray-mid);">$9K–$24K/yr</td>
+      <td style="color:var(--gray-mid);">$18K–$36K/yr</td>
+      <td style="color:var(--gray-mid);">$240/yr</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- PRICING -->
+<div class="section-header">Pricing</div>
+<div class="pricing-grid">
+
+  <div class="price-card">
+    <div class="price-tier">Tier 1</div>
+    <div class="price-name">Founder</div>
+    <div class="price-amount">$200<span class="per">/mo</span></div>
+    <div class="price-note"><strong>$149/mo</strong> billed annually ($1,788/yr)<br>Introductory rate · first 12 months</div>
+    <div class="price-divider"></div>
+    <ul class="price-features">
+      <li>3 concept scans per month</li>
+      <li>1 category tracked</li>
+      <li>Signal scoring and opportunity ranking</li>
+      <li>COGS simulation</li>
+      <li>1 dashboard seat</li>
+      <li>PDF export</li>
+      <li class="muted">No White Space Audit</li>
+      <li class="muted">No agent query access</li>
+    </ul>
+  </div>
+
+  <div class="price-card">
+    <div class="price-tier">Tier 2</div>
+    <div class="price-name">Brand</div>
+    <div class="price-amount">$499<span class="per">/mo</span></div>
+    <div class="price-note">$449/mo billed annually ($5,388/yr)</div>
+    <div class="price-divider"></div>
+    <ul class="price-features">
+      <li>15 concept scans per month</li>
+      <li>5 categories tracked</li>
+      <li>Full signal scoring with demographic filters</li>
+      <li>Unlimited COGS simulation</li>
+      <li>3 dashboard seats</li>
+      <li>1 White Space Audit per quarter</li>
+      <li>PDF export + shareable reports</li>
+      <li class="muted">No agent query access</li>
+    </ul>
+  </div>
+
+  <div class="price-card featured">
+    <div class="price-badge">Most Popular</div>
+    <div class="price-tier">Tier 3</div>
+    <div class="price-name">Innovation</div>
+    <div class="price-amount">$1,500<span class="per">/mo</span></div>
+    <div class="price-note">$1,350/mo billed annually ($16,200/yr)</div>
+    <div class="price-divider"></div>
+    <ul class="price-features">
+      <li>Unlimited concept scans</li>
+      <li>Unlimited categories tracked</li>
+      <li>Full scoring suite + velocity alerts</li>
+      <li>Unlimited COGS simulation</li>
+      <li>10 dashboard seats</li>
+      <li>1 White Space Audit per month</li>
+      <li>Agent query interface access</li>
+      <li>Quarterly strategy session</li>
+    </ul>
+  </div>
+
+  <div class="price-card">
+    <div class="price-tier">Tier 4</div>
+    <div class="price-name">Enterprise</div>
+    <div class="price-amount" style="font-size:20px;padding-top:6px;">Custom</div>
+    <div class="price-note">Direct licensing · multi-vertical access</div>
+    <div class="price-divider"></div>
+    <ul class="price-features">
+      <li>Everything in Innovation</li>
+      <li>ORYNE architecture integration</li>
+      <li>Custom data pipeline build</li>
+      <li>Unlimited seats</li>
+      <li>Dedicated support</li>
+      <li>Multi-vertical access</li>
+      <li>White-label available</li>
+      <li>Contract and SLA included</li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- TRACTION -->
+<div class="section-header">Traction</div>
+<div class="traction-grid">
+  <div class="traction-item">
+    <div class="t-label">Platform Status</div>
+    <div class="t-value">Working Platform · V1 Demo Complete</div>
+  </div>
+  <div class="traction-item">
+    <div class="t-label">Pilot Partner</div>
+    <div class="t-value">Anna Cobb · Okra Water · Active</div>
+  </div>
+  <div class="traction-item">
+    <div class="t-label">Incubator</div>
+    <div class="t-value">The Hatchery Chicago · F&amp;B Innovation Program</div>
+  </div>
+  <div class="traction-item">
+    <div class="t-label">Scientific Advisory</div>
+    <div class="t-value">Dr. Jen Anderson · Behavioral Neuroscience</div>
+  </div>
+</div>
+
+<!-- PILOT OFFER -->
+<div class="pilot-box">
+  <div>
+    <div class="pilot-label">Pilot Entry Point · Start Here</div>
+    <div class="pilot-title">White Space Acceleration Audit</div>
+    <div class="pilot-desc">3 Ranked Concept Clusters · Signal + Margin Breakdown · COGS Simulation · 60-min Strategy Session · 7-Day Dashboard Access · Applied to your actual category</div>
+  </div>
+  <div class="pilot-price">$2,500</div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="contact-block">
+    <div class="contact-name">Timothy Pauldon · Founder · ORYNE</div>
+    <div class="contact-details">
+      <a href="mailto:team@oryne.io">team@oryne.io</a> &nbsp;·&nbsp;
+      <a href="https://oryne.io">oryne.io</a> &nbsp;·&nbsp;
+      (847) 809-5930
+    </div>
+  </div>
+  <div class="confidential">
+    NURiQ · Pilot Partner Overview · 2026<br>
+    Confidential · Not for Distribution
+  </div>
+</div>
+
+</body>
+</html>
